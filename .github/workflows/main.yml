@@ -58,13 +58,12 @@ jobs:
           RES=android/app/src/main/res
           rm -rf $RES/mipmap-anydpi-v26
           find $RES -name "ic_launcher*.webp" -delete
-          convert icon.png -crop 312x360+100+70 +repage -resize 75% -background '#18181b' -gravity center -extent 432x432 fg432.png
           for d in mdpi:48:108 hdpi:72:162 xhdpi:96:216 xxhdpi:144:324 xxxhdpi:192:432; do
             n=${d%%:*}; r=${d#*:}; s=${r%%:*}; a=${r##*:}
             mkdir -p $RES/mipmap-$n
             convert icon.png -resize ${s}x${s} $RES/mipmap-$n/ic_launcher.png
             convert icon.png -resize ${s}x${s} $RES/mipmap-$n/ic_launcher_round.png
-            convert fg432.png -resize ${a}x${a} $RES/mipmap-$n/ic_launcher_foreground.png
+            convert icon-fg.png -resize ${a}x${a} $RES/mipmap-$n/ic_launcher_foreground.png
           done
           mkdir -p $RES/mipmap-anydpi-v26
           for f in ic_launcher ic_launcher_round; do
@@ -78,7 +77,7 @@ jobs:
           done
           cat > $RES/values/icbg.xml <<'XML'
           <?xml version="1.0" encoding="utf-8"?>
-          <resources><color name="icbg">#18181b</color></resources>
+          <resources><color name="icbg">#132033</color></resources>
           XML
 
       - name: Build debug APK
